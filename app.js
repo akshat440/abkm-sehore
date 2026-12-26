@@ -6,7 +6,7 @@ app.use(helmet());
 app.use(express.json({ limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api', require('./api'));
-for (const p of ['home','history','rajput','objectives','leaders','events','gallery','join','kings','meetings','contact','admin']) {
+for (const p of ['home','history','rajput','objectives','leaders','events','gallery','join','kings','meetings','contact','donate','facts','admin']) {
   const html = view('layout.html').replace('{{hero}}', p === 'home' ? view('hero.html') : '').replace('{{body}}', view(`pages/${p}.html`))
     .replace('<script src="/js/main.js">', p === 'admin' ? '<script src="/js/admin.js"></script><script src="/js/main.js">' : '<script src="/js/main.js">');
   app.get(p === 'home' ? '/' : '/' + p, (req, res) => res.send(html));

@@ -30,3 +30,6 @@ html[data-lang=hi] [lang=en],html[data-lang=en] [lang=hi],html:not([data-lang]) 
 .btn.alt{background:transparent;color:#fff;border:2px solid var(--gold)}
 h2{position:relative;padding-bottom:6px}article{border-radius:10px;box-shadow:0 4px 14px #8400321a;transition:transform .2s,box-shadow .2s}article:hover{transform:translateY(-4px);box-shadow:0 10px 24px #84003233}
 section.feature{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:24px;margin:24px 0}
+@view-transition{navigation:auto}
+.pay{text-align:center;max-width:380px;margin:auto;background:#fff;border:3px double var(--gold);border-radius:14px;padding:18px}.pay img{width:220px;max-width:100%}[hidden]{display:none!important}
+#find{display:block;max-width:360px;margin:0 auto 18px}

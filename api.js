@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const multer = require('multer');
 const limit = require('express-rate-limit');
-const { types, Member, Image } = require('./models');
+const { types, Member, Image, Donation } = require('./models');
 const { login, logout, guard } = require('./auth');
 const upload = multer({ limits: { fileSize: 1024 * 1024 }, fileFilter: (r, f, cb) => cb(null, /^image\/(jpeg|png|webp)$/.test(f.mimetype)) });
 const slow = max => limit({ windowMs: 15 * 60e3, limit: max });
@@ -15,6 +15,12 @@ router.post('/members', slow(20), async (req, res) => {
 });
 router.get('/members', guard, async (req, res) => res.json(await Member.find().sort('-createdAt').lean()));
 router.delete('/members/:id', guard, async (req, res) => { await Member.findByIdAndDelete(req.params.id); res.json({ ok: true }); });
+router.post('/donations', slow(20), async (req, res) => {
+  await Donation.create(pick(req.body, ['name','mobile','amount','utr']));
+  res.status(201).json({ ok: true });
+});
+router.get('/donations', guard, async (req, res) => res.json(await Donation.find().sort('-createdAt').lean()));
+router.delete('/donations/:id', guard, async (req, res) => { await Donation.findByIdAndDelete(req.params.id); res.json({ ok: true }); });
 router.get('/images/:id', async (req, res) => {
   const img = await Image.findById(req.params.id);
   if (!img) return res.sendStatus(404);
