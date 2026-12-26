@@ -24,3 +24,9 @@ nav{background:var(--saffron);flex-wrap:nowrap;justify-content:safe center;overf
 #up{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--maroon);color:#fff;cursor:pointer}
 @media(max-width:600px){.mast .pratap,.mast p:not(.hi){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html[data-lang=hi] [lang=en],html[data-lang=en] [lang=hi],html:not([data-lang]) [lang=en]{display:none}
+.top{display:flex;justify-content:center;align-items:center;gap:16px}#lang{background:var(--maroon);color:#fff;border:1px solid #fff;border-radius:20px;padding:2px 16px;font:600 .9rem Mukta;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--maroon);color:#fff;text-align:center;border-bottom:5px solid var(--gold)}.stats div{padding:14px 6px}.stats b{display:block;font:400 2rem 'Yatra One';color:var(--gold)}
+.btn.alt{background:transparent;color:#fff;border:2px solid var(--gold)}
+h2{position:relative;padding-bottom:6px}article{border-radius:10px;box-shadow:0 4px 14px #8400321a;transition:transform .2s,box-shadow .2s}article:hover{transform:translateY(-4px);box-shadow:0 10px 24px #84003233}
+section.feature{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:24px;margin:24px 0}
